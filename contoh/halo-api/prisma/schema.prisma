@@ -1,0 +1,19 @@
+// Skema database: daftar tabel dan kolomnya.
+// Setelah mengubah file ini, buat migration: npm run db:migrate -- --name <nama_perubahan>
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+// Contoh ini memakai SQLite (database dalam satu file, tanpa instalasi).
+// Simadani Alap memakai PostgreSQL: provider = "postgresql", url = env("DATABASE_URL").
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model Catatan {
+  id     Int      @id @default(autoincrement())
+  isi    String
+  dibuat DateTime @default(now())
+}
