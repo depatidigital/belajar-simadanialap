@@ -30,15 +30,29 @@ Kerjakan berurutan. Setiap latihan: buat branch, kerjakan, jalankan, commit, bua
     Wajib: `currentUser()` dan tolak 401 bila belum login.
 11. Tambahkan kolom opsional pada satu tabel dengan migration baru, tampilkan di satu halaman.
 
-## Contoh prompt untuk Claude
+## Langkah dengan Claude
 
-Buka **folder proyek** yang tepat di VS Code dulu, lalu tanyakan ke Claude:
+Untuk setiap latihan: buat branch dulu, minta Claude **membimbing** (bukan langsung menjawab), jalankan, lalu minta Claude memeriksa.
 
-> Saya mengerjakan latihan nomor 1 (hapus catatan). Jangan langsung menuliskan jawabannya; beri petunjuk bertahap dulu, lalu periksa kode saya.
+**Langkah 1** — ketik ke Claude:
 
-> Periksa perubahan saya sebelum Merge Request menggunakan daftar periksa di modul 9.
+> Saya mengerjakan latihan nomor <N>: <tulis latihannya>. Jangan langsung menuliskan jawabannya. Beri petunjuk bertahap dulu, tunggu saya mencoba, lalu periksa kode saya.
 
-> Buat route GET yang mengembalikan jumlah pegawai di organisasi pengguna yang login, dengan currentUser() dan penolakan 401. Jelaskan tiap langkah, lalu tunjukkan cara mengetesnya.
+✅ Cek: Anda menulis sebagian besar kodenya sendiri.
+
+**Langkah 2** — ketik ke Claude:
+
+> Di repo simadanialap, buat route GET /api/latihan/jumlah-pegawai yang mengembalikan jumlah pegawai di organisasi pengguna yang login. Wajib memakai currentUser() dan menolak 401 bila belum login. Jelaskan tiap langkah lalu tunjukkan cara mengetesnya.
+
+✅ Cek: Login → angka tampil; tanpa login → 401.
+
+**Langkah 3** — ketik ke Claude:
+
+> Periksa perubahan saya sebelum Merge Request memakai daftar periksa di modul 9: jalankan pnpm typecheck, cek migration, dan pastikan tidak ada .env yang ikut ter-commit.
+
+✅ Cek: Semua kotak daftar periksa tercentang.
+
+Claude bisa keliru: baca perintah yang akan dijalankannya, jalankan aplikasinya, dan cek sendiri hasilnya.
 
 ## Daftar periksa sebelum Merge Request
 

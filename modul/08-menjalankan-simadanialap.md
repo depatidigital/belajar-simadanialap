@@ -86,15 +86,33 @@ git checkout -b fitur/nama-pekerjaan
 pnpm dev:api   # dan di terminal lain: pnpm dev:web
 ```
 
-## Contoh prompt untuk Claude
+## Langkah dengan Claude
 
-Buka **folder proyek** yang tepat di VS Code dulu, lalu tanyakan ke Claude:
+Clone repo dulu (bagian 2), lalu buka folder **`simadanialap`** di VS Code. Claude akan menjalankan perintah; baca setiap perintah sebelum menyetujuinya.
 
-> Saya baru clone repo simadanialap. Pandu langkah demi langkah sampai aplikasi jalan di laptop: install, .env, database, migrate, seed, dev. Jalankan perintahnya satu per satu dan jelaskan hasilnya.
+**Langkah 1** — ketik ke Claude:
 
-> Cek status migration database lokal saya (prisma migrate status) dan jelaskan hasilnya. Jangan menjalankan migration dulu.
+> Pandu saya menyiapkan repo ini sampai jalan: corepack enable, pnpm install, salin .env.example menjadi .env di apps/api dan apps/web. Jangan isi nilai rahasia; tanyakan ke saya.
 
-> pnpm dev:api error berikut: [tempel error]. Cari penyebabnya.
+✅ Cek: Folder node_modules terbentuk; file .env ada.
 
-> Buat backup database lokal dengan pg_dump sebelum saya menjalankan pnpm db:migrate.
+**Langkah 2** — ketik ke Claude:
+
+> Saya sudah membuat database PostgreSQL bernama simadani_dev (password postgres saya akan saya isi sendiri di .env). Buatkan NEXTAUTH_SECRET acak dan tuliskan ke apps/api/.env.
+
+✅ Cek: DATABASE_URL dan NEXTAUTH_SECRET terisi.
+
+**Langkah 3** — ketik ke Claude:
+
+> Jalankan prisma migrate status, jelaskan hasilnya, lalu jalankan pnpm db:migrate dan pnpm db:seed. Tunjukkan password akun admin yang dicetak seed.
+
+✅ Cek: migrate status: "Database schema is up to date".
+
+**Langkah 4** — ketik ke Claude:
+
+> Jalankan pnpm dev:api dan pnpm dev:web di dua terminal, lalu beri tahu alamat yang harus saya buka.
+
+✅ Cek: http://localhost:4000 menampilkan halaman login; Anda bisa masuk.
+
+Claude bisa keliru: baca perintah yang akan dijalankannya, jalankan aplikasinya, dan cek sendiri hasilnya.
 

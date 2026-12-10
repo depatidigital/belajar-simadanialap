@@ -103,15 +103,17 @@ const note = (s, text, y = 6.35) => {
   T(s, text, { x: 0.85, y, w: 11.6, h: 0.6, fontSize: 15, color: C.text2, valign: 'middle', margin: 0 })
 }
 
-const ask = (title, ps) => {
+const ask = (title, intro, ps) => {
   const s = slide(title)
+  T(s, intro, { x: 0.6, y: 1.3, w: 12.1, h: 0.45, fontSize: 15, italic: true, color: C.accent5, margin: 0 })
+  const h = Math.min(1.1, (4.45 - (ps.length - 1) * 0.15) / ps.length)
   ps.forEach((p, i) => {
-    const y = 1.5 + i * 1.2
-    card(s, 0.6, y, 12.1, 1.0)
-    circle(s, 0.8, y + 0.2, 0.6, 'C', C.accent3)
-    T(s, '"' + p + '"', { x: 1.65, y, w: 10.8, h: 1.0, fontSize: 15, italic: true, valign: 'middle', margin: 0 })
+    const y = 1.85 + i * (h + 0.15)
+    card(s, 0.6, y, 12.1, h)
+    circle(s, 0.8, y + (h - 0.6) / 2, 0.6, i + 1, C.accent3)
+    T(s, p, { x: 1.65, y, w: 10.8, h, fontSize: 14, valign: 'middle', margin: 0 })
   })
-  note(s, 'Buka FOLDER proyek yang tepat di VS Code dulu, lalu ketik prompt di panel Claude. Jalankan & cek sendiri hasilnya.', 6.35)
+  note(s, 'Ketik setiap langkah ke panel Claude, baca perintah yang akan dijalankan, lalu jalankan & cek sendiri hasilnya.', 6.5)
 }
 
 // ---------- 1. Judul ----------
@@ -190,7 +192,7 @@ section('Persiapan laptop', 'Alat kerja seorang pengembang', 1)
   T(s, 'Di VS Code: Terminal → New Terminal, pilih Git Bash', { x: 7.4, y: 5.85, w: 5.3, h: 0.5, fontSize: 14, color: C.accent5, margin: 0 })
 }
 
-ask("Tanya Claude: persiapan", ["Saya pemula di Windows. Cek apakah Node.js, npm, Git, dan pnpm sudah terpasang dengan menjalankan perintah versinya, lalu jelaskan hasilnya.","Jelaskan arti perintah cd, ls, mkdir dengan contoh di folder ini.","Git saya error \"Please tell me who you are\". Apa artinya dan bagaimana memperbaikinya?","Panel Claude tidak muncul di VS Code. Apa yang harus saya cek di menu Extensions?"])
+ask("Kerjakan dengan Claude: persiapan", "Buka folder \"belajar\" di VS Code (File → Open Folder), buka panel Claude.", ["Cek apakah Node.js, npm, Git, dan pnpm sudah terpasang dengan menjalankan perintah versinya. Jelaskan hasilnya; bila ada yang belum, beri tahu cara memasangnya.","Atur nama dan email Git saya: \"<Nama Anda>\", \"<email Anda>\". Tunjukkan perintahnya lalu jalankan.","Buat file latihan.js yang menampilkan \"Halo, <nama saya>!\" lalu jalankan dengan node. Jelaskan setiap barisnya."])
 
 // ---------- Konsep ----------
 section('Konsep dasar', 'Peta sebelum menulis kode', 2)
@@ -249,7 +251,7 @@ section('Konsep dasar', 'Peta sebelum menulis kode', 2)
   ], 3, { h: 2.2 })
 }
 
-ask("Tanya Claude: konsep dasar", ["Jelaskan perbedaan frontend, backend, dan database memakai contoh aplikasi surat-menyurat kantor, untuk orang yang belum pernah ngoding.","Apa bedanya JavaScript dan TypeScript? Tunjukkan satu kesalahan yang ditangkap TypeScript tetapi lolos di JavaScript.","Buka package.json di folder ini dan jelaskan setiap bagiannya.","Apa arti status HTTP 401 dan 403? Kapan server mengirim masing-masing?"])
+ask("Kerjakan dengan Claude: konsep", "Masih di folder \"belajar\" — pahami konsep sambil mencoba langsung.", ["Jelaskan perbedaan frontend, backend, dan database memakai contoh aplikasi surat-menyurat kantor, untuk orang yang belum pernah ngoding.","Buat konsep.ts berisi fungsi halo(nama: string) lalu panggil dengan halo(123). Tunjukkan tanda merah di VS Code dan jelaskan kenapa.","Jalankan npm init -y di folder ini, lalu jelaskan setiap bagian package.json yang terbentuk."])
 
 // ---------- Praktik ----------
 section('Praktik: API + Web', 'Membuat aplikasi kecil sampai jalan', 3)
@@ -298,7 +300,7 @@ section('Praktik: API + Web', 'Membuat aplikasi kecil sampai jalan', 3)
   note(s, 'Jalankan di dua terminal: npm run dev di halo-api dan di halo-web. Simadani memakai pengaturan yang sama.', 5.95)
 }
 
-ask("Tanya Claude: API + web", ["Buat proyek Fastify di folder ini dengan route GET /api/halo yang mengembalikan JSON. Jelaskan setiap baris, lalu jalankan dan tunjukkan cara mengetesnya.","Buat proyek Vite + React di folder halo-web, atur proxy /api ke localhost:4001, tampilkan pesan dari /api/halo. Jelaskan useState dan useEffect.","Server saya error \"EADDRINUSE: address already in use :::4001\". Apa artinya dan bagaimana mengatasinya di Windows?","Halaman saya putih kosong. Bantu baca error di DevTools tab Console: [tempel error]"])
+ask("Kerjakan dengan Claude: API + web", "Buka folder halo-api dulu, lalu folder halo-web (sejajar) untuk langkah 3–4.", ["Buatkan aplikasi API Fastify di folder ini: \"type\": \"module\", script dev dengan node --watch, server.js dengan GET /api/halo → JSON { pesan, waktu } di port 4001. Install, jalankan, jelaskan tiap baris.","Tambahkan POST /api/sapa yang menerima { nama } dan membalas \"Halo, <nama>!\". Tolak 400 bila nama kosong. Tunjukkan cara mengetesnya dengan curl.","Buatkan aplikasi React dengan Vite di folder ini: port 4000, proxy /api ke localhost:4001. Tampilkan pesan dari /api/halo; jelaskan useState, useEffect, fetch.","Tambahkan form nama + tombol \"Sapa\" yang memanggil POST /api/sapa dan menampilkan balasannya; tampilkan error merah bila nama kosong."])
 
 // ---------- Database ----------
 section('Database & migration', 'Data yang tersimpan permanen', 4)
@@ -354,7 +356,7 @@ section('Database & migration', 'Data yang tersimpan permanen', 4)
   ], 3, { h: 2.25, numFill: C.accent4 })
 }
 
-ask("Tanya Claude: database & migration", ["Tambahkan Prisma dengan SQLite ke halo-api, buat model Catatan, lalu buat migration pertama. Jelaskan isi file migration.sql.","Tambahkan kolom \"penting\" (boolean) ke Catatan dengan migration baru. Apa yang terjadi pada data lama?","Jelaskan beda migrate dev, migrate deploy, migrate status, dan db push. Mana yang aman untuk server produksi?","Sebelum migrate deploy, baca migration yang belum jalan dan beri tahu apakah ada yang menghapus data. Jangan jalankan apa pun."])
+ask("Kerjakan dengan Claude: database", "Buka folder halo-api, lalu halo-web untuk langkah 3.", ["Tambahkan Prisma dengan SQLite. Buat model Catatan (id, isi, dibuat) dan migration pertama \"buat_tabel_catatan\". Jelaskan isi migration.sql.","Tambahkan GET /api/catatan (terbaru dulu) dan POST /api/catatan (tolak 400 bila isi kosong) memakai Prisma Client.","Di halo-web, buat form menulis catatan dan daftar catatan di bawahnya.","Tambahkan kolom \"penting\" (boolean, default false) dengan migration baru \"catatan_penting\". Jelaskan efeknya pada data lama, lalu tampilkan ⭐ di web.","Jalankan prisma migrate status dan jelaskan. Apa beda migrate dev, migrate deploy, dan db push? Mana yang aman di produksi?"])
 
 // ---------- Git ----------
 section('Git', 'Menyimpan riwayat dan bekerja bersama', 5)
@@ -373,7 +375,7 @@ section('Git', 'Menyimpan riwayat dan bekerja bersama', 5)
   T(s, 'node_modules/   ·   file .env (password & kunci)   ·   database & backup (*.db, *.dump)   ·   Bocor password? Beri tahu tim — password harus diganti.', { x: 0.9, y: 5.25, w: 11.5, h: 0.85, fontSize: 15, margin: 0 })
 }
 
-ask("Tanya Claude: Git", ["Jelaskan perubahan yang belum di-commit di folder ini (git status, git diff) dengan bahasa sederhana.","Buatkan pesan commit yang baik untuk perubahan ini, format feat: atau fix:.","Buat branch fitur/hapus-catatan dari main yang terbaru. Tunjukkan perintah yang dijalankan.","Saya tidak sengaja meng-commit file .env. Apa yang harus saya lakukan? Jangan hapus riwayat tanpa izin saya."])
+ask("Kerjakan dengan Claude: Git", "Buka folder \"belajar\" (berisi halo-api dan halo-web).", ["Jadikan folder ini repository Git. Buat .gitignore untuk node_modules, *.db, dan .env, lalu buat commit pertama dengan pesan yang baik.","Buat branch fitur/hapus-catatan. Tambahkan tombol hapus per catatan (DELETE /api/catatan/:id, 404 bila tidak ada). Commit dengan format \"feat: …\".","Hubungkan folder ini ke repo GitHub saya <alamat repo> sebagai origin, lalu push branch main dan fitur/hapus-catatan."])
 
 // ---------- Simadani ----------
 section('Simadani Alap', 'Aplikasi sungguhan dengan pola yang sama', 6)
@@ -425,10 +427,10 @@ section('Simadani Alap', 'Aplikasi sungguhan dengan pola yang sama', 6)
   })
 }
 
-ask("Tanya Claude: Simadani Alap", ["Baca README.md dan CLAUDE.md di repo ini, lalu jelaskan arsitektur Simadani Alap untuk pemula dalam 10 poin.","Telusuri apa yang terjadi saat membuka Surat Masuk: dari halaman, request API, route, sampai query database. Sebutkan file-filenya.","Saya baru clone simadanialap. Pandu sampai aplikasi jalan: install, .env, database, migrate, seed, dev. Jalankan satu per satu dan jelaskan.","Cek status migration database lokal saya (prisma migrate status) dan jelaskan hasilnya. Jangan menjalankan migration dulu."])
+ask("Kerjakan dengan Claude: Simadani Alap", "Clone repo, buka folder simadanialap. Langkah 1–2 hanya membaca; 3–4 menyiapkan dan menjalankan.", ["Baca README.md dan CLAUDE.md, jelaskan arsitektur Simadani Alap untuk pemula dalam 10 poin, dan bandingkan dengan halo-web + halo-api saya.","Telusuri apa yang terjadi saat membuka Surat Masuk: halaman, request API, route, cek login, sampai query database. Sebutkan setiap file.","Siapkan repo ini sampai jalan: corepack enable, pnpm install, salin .env.example ke .env. Jangan isi nilai rahasia; tanyakan ke saya.","Jalankan prisma migrate status, lalu pnpm db:migrate dan pnpm db:seed. Setelah itu jalankan pnpm dev:api dan pnpm dev:web di dua terminal."])
 
 // ---------- Claude ----------
-section('Belajar bersama Claude', 'Contoh prompt untuk setiap tahap', 7)
+section('Belajar bersama Claude', 'Cara memberi perintah yang baik', 7)
 {
   const s = slide('Cara bertanya yang baik')
   const ps = [

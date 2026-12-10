@@ -109,17 +109,35 @@ Tekan `F12` di Chrome:
   tombol, input, dialog standar).
 - Gaya tampilan memakai **Tailwind**: `className="rounded-xl bg-white p-4 text-sm"`.
 
-## Contoh prompt untuk Claude
+## Langkah dengan Claude
 
-Buka **folder proyek** yang tepat di VS Code dulu, lalu tanyakan ke Claude:
+Buat folder `halo-web` **sejajar** dengan `halo-api`, lalu buka folder `halo-web` di VS Code. Biarkan `halo-api` tetap jalan di terminal lain.
 
-> Buat proyek Vite + React di folder halo-web, atur proxy /api ke http://localhost:4001, dan tampilkan pesan dari GET /api/halo. Jelaskan useState dan useEffect seperti ke pemula.
+**Langkah 1** — ketik ke Claude:
 
-> Tambahkan tombol "Muat ulang" yang memanggil API lagi. Jelaskan apa yang terjadi saat tombol diklik.
+> Buatkan aplikasi web React dengan Vite di folder ini (template react). Atur vite.config.js: port 4000 dan proxy /api ke http://localhost:4001. Install, jalankan, dan jelaskan struktur foldernya.
 
-> Halaman saya putih kosong. Bantu saya membaca error di DevTools (F12) tab Console: [tempel pesan error di sini]
+✅ Cek: http://localhost:4000 menampilkan halaman Vite.
 
-> Di repo simadanialap, halaman /admin/inbox ada di file mana, dan komponen apa saja yang dipakainya?
+**Langkah 2** — ketik ke Claude:
+
+> Ubah src/App.jsx: tampilkan judul "Halo Web" dan pesan dari GET /api/halo. Jelaskan useState, useEffect, dan fetch seperti ke pemula.
+
+✅ Cek: Halaman menampilkan "Halo dari Fastify!".
+
+**Langkah 3** — ketik ke Claude:
+
+> Tambahkan tombol "Muat ulang" yang memanggil /api/halo lagi dan menampilkan waktu terbaru.
+
+✅ Cek: Waktu berubah setiap tombol diklik.
+
+**Langkah 4** — ketik ke Claude:
+
+> Tambahkan form berisi input nama dan tombol "Sapa" yang memanggil POST /api/sapa, lalu tampilkan balasannya. Tampilkan pesan error merah bila nama kosong.
+
+✅ Cek: Balasan sapaan tampil; nama kosong → pesan error.
+
+Claude bisa keliru: baca perintah yang akan dijalankannya, jalankan aplikasinya, dan cek sendiri hasilnya.
 
 ## Coba sendiri
 

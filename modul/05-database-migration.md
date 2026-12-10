@@ -165,19 +165,41 @@ Server Simadani juga menjalankan migration otomatis setiap kali API dinyalakan.
 6. Setelah `git pull`, bila ada folder baru di `prisma/migrations/`, jalankan `pnpm db:migrate`.
    Gejala lupa migrate: error seperti *"The column `X` does not exist in the current database"*.
 
-## Contoh prompt untuk Claude
+## Langkah dengan Claude
 
-Buka **folder proyek** yang tepat di VS Code dulu, lalu tanyakan ke Claude:
+Buka folder `halo-api`. Hasil akhir bisa dibandingkan dengan [`contoh/halo-api`](../contoh/halo-api).
 
-> Tambahkan Prisma dengan SQLite ke proyek halo-api, buat model Catatan (id, isi, dibuat), lalu buat migration pertama. Jelaskan isi file migration.sql yang terbentuk.
+**Langkah 1** — ketik ke Claude:
 
-> Saya ingin menambah kolom "penting" (boolean) ke Catatan. Ubah skema, buat migration, dan jelaskan apa yang terjadi pada data lama.
+> Tambahkan Prisma dengan SQLite ke proyek ini. Buat model Catatan (id, isi, dibuat) di prisma/schema.prisma, lalu buat migration pertama bernama buat_tabel_catatan. Tunjukkan dan jelaskan isi file migration.sql yang terbentuk.
 
-> Jelaskan perbedaan prisma migrate dev, migrate deploy, migrate status, dan db push. Mana yang aman untuk server produksi?
+✅ Cek: Folder prisma/migrations/…_buat_tabel_catatan ada.
 
-> Sebelum saya menjalankan migrate deploy di database yang berisi data, baca semua migration yang belum dijalankan dan beri tahu apakah ada yang menghapus data (DROP/DELETE). Jangan jalankan apa pun.
+**Langkah 2** — ketik ke Claude:
 
-> Saya mendapat error "The column X does not exist in the current database". Apa penyebabnya dan langkah aman untuk memperbaikinya?
+> Tambahkan route GET /api/catatan (daftar, terbaru dulu) dan POST /api/catatan (simpan, tolak 400 bila isi kosong) memakai Prisma Client.
+
+✅ Cek: POST lalu GET menampilkan catatan yang disimpan.
+
+**Langkah 3** — ketik ke Claude:
+
+> Di halo-web, buat halaman catatan: form untuk menulis catatan dan daftar catatan di bawahnya.
+
+✅ Cek: Catatan tetap ada setelah server dimatikan dan dinyalakan lagi.
+
+**Langkah 4** — ketik ke Claude:
+
+> Tambahkan kolom "penting" (boolean, default false) ke Catatan dengan migration baru bernama catatan_penting. Sebelum dijalankan, jelaskan apa yang terjadi pada data lama. Lalu tampilkan ⭐ untuk catatan penting di web.
+
+✅ Cek: Migration kedua ada; data lama tetap ada.
+
+**Langkah 5** — ketik ke Claude:
+
+> Jalankan prisma migrate status dan jelaskan hasilnya. Lalu jelaskan beda migrate dev, migrate deploy, dan db push, serta mana yang aman untuk server produksi.
+
+✅ Cek: Anda bisa menjelaskan kapan memakai migrate deploy.
+
+Claude bisa keliru: baca perintah yang akan dijalankannya, jalankan aplikasinya, dan cek sendiri hasilnya.
 
 ## Coba sendiri
 

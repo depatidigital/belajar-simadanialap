@@ -118,15 +118,33 @@ hanya untuk kenyamanan (mengarahkan halaman), bukan pengaman.
 - Rahasia hanya di `.env`. Kode tidak boleh berisi password/kunci.
 - Setelah mengubah kode: `pnpm typecheck`, jalankan, coba di browser, baru commit.
 
-## Contoh prompt untuk Claude
+## Langkah dengan Claude
 
-Buka **folder proyek** yang tepat di VS Code dulu, lalu tanyakan ke Claude:
+Buka folder **`simadanialap`** (hasil clone, modul 8). Langkah ini hanya membaca; jangan ubah apa pun.
 
-> Baca README.md dan CLAUDE.md di repo ini, lalu jelaskan arsitektur Simadani Alap untuk pemula dalam 10 poin.
+**Langkah 1** — ketik ke Claude:
 
-> Telusuri apa yang terjadi saat pengguna membuka Surat Masuk: dari halaman web, request API, route, sampai query database. Sebutkan file-file yang dilewati.
+> Baca README.md dan CLAUDE.md di repo ini, lalu jelaskan arsitektur Simadani Alap untuk pemula dalam 10 poin. Bandingkan dengan proyek halo-web + halo-api saya.
 
-> Bagaimana aplikasi ini menentukan siapa Kepala sebuah organisasi? Tunjukkan kodenya.
+✅ Cek: Anda bisa menunjuk mana web, API, dan skema database.
 
-> Route mana saja di apps/api/src/routes/admin yang mengubah data, dan bagaimana masing-masing memeriksa hak akses?
+**Langkah 2** — ketik ke Claude:
+
+> Telusuri apa yang terjadi saat pengguna membuka Surat Masuk: halaman web, request API, file route, pemeriksaan login, sampai query database. Sebutkan setiap file yang dilewati.
+
+✅ Cek: Anda punya daftar file dari halaman sampai database.
+
+**Langkah 3** — ketik ke Claude:
+
+> Jelaskan bagaimana login bekerja di aplikasi ini (form login, /api/login, cookie session, 2FA). Tunjukkan file-filenya.
+
+✅ Cek: Anda bisa menggambar alur login.
+
+**Langkah 4** — ketik ke Claude:
+
+> Bagaimana aplikasi menentukan siapa Kepala sebuah organisasi? Tunjukkan kodenya dan jelaskan.
+
+✅ Cek: Anda paham hubungan jabatan dan "Jabatan Pimpinan".
+
+Claude bisa keliru: baca perintah yang akan dijalankannya, jalankan aplikasinya, dan cek sendiri hasilnya.
 

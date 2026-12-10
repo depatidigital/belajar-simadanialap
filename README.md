@@ -4,7 +4,7 @@ Materi ini untuk **pemula yang belum pernah menulis kode sama sekali**. Kita mul
 laptop, membuat aplikasi kecil sendiri (web + API + database) sampai berjalan, lalu baru masuk ke
 aplikasi **Simadani Alap** (aplikasi surat-menyurat Pemerintah Kabupaten Empat Lawang).
 
-Ikuti berurutan. Setiap modul punya bagian **"Coba sendiri"** — kerjakan, jangan hanya dibaca.
+Ikuti berurutan. Materi ini dikerjakan **bersama Claude** (ekstensi Claude Code di VS Code, lihat modul 1). Setiap modul punya bagian **"Langkah dengan Claude"**: prompt yang Anda ketik ke Claude untuk membangun aplikasinya langkah demi langkah, beserta cara mengecek hasilnya. Bagian **"Coba sendiri"** dikerjakan tanpa bantuan, untuk menguji pemahaman.
 
 | # | Modul | Isi | Waktu kira-kira |
 |---|-------|-----|-----------------|

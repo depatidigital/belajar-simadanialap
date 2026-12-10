@@ -62,17 +62,29 @@ Semuanya diatur di file `.gitignore`. **Bila tidak sengaja meng-commit password,
 Ikon cabang (Source Control) di kiri menampilkan file yang berubah. Klik `+` untuk *add*, tulis
 pesan, klik ✓ *Commit*, lalu *Sync/Push*. Di pojok kiri bawah terlihat nama branch aktif.
 
-## Contoh prompt untuk Claude
+## Langkah dengan Claude
 
-Buka **folder proyek** yang tepat di VS Code dulu, lalu tanyakan ke Claude:
+Buka folder `belajar` (berisi `halo-api` dan `halo-web`).
 
-> Jelaskan perubahan yang belum di-commit di folder ini (git status dan git diff) dengan bahasa sederhana.
+**Langkah 1** — ketik ke Claude:
 
-> Buatkan pesan commit yang baik untuk perubahan ini, format "feat:" atau "fix:", jelaskan alasannya.
+> Jadikan folder ini repository Git. Buat .gitignore yang mengecualikan node_modules, file database (*.db), dan .env. Lalu buat commit pertama dengan pesan yang baik.
 
-> Buat branch baru bernama fitur/hapus-catatan dari main yang terbaru. Tunjukkan perintah yang dijalankan.
+✅ Cek: git log menampilkan satu commit; node_modules tidak ikut.
 
-> Saya tidak sengaja meng-commit file .env. Apa yang harus saya lakukan sekarang? Jangan menjalankan perintah yang menghapus riwayat tanpa izin saya.
+**Langkah 2** — ketik ke Claude:
+
+> Buat branch fitur/hapus-catatan. Di branch itu tambahkan tombol hapus di setiap catatan (DELETE /api/catatan/:id, 404 bila tidak ada). Commit dengan pesan format "feat: …".
+
+✅ Cek: Tombol hapus bekerja; commit ada di branch baru.
+
+**Langkah 3** — ketik ke Claude:
+
+> Saya sudah membuat repo kosong di GitHub: <alamat repo>. Hubungkan folder ini sebagai origin lalu push branch main dan fitur/hapus-catatan.
+
+✅ Cek: Kedua branch terlihat di GitHub.
+
+Claude bisa keliru: baca perintah yang akan dijalankannya, jalankan aplikasinya, dan cek sendiri hasilnya.
 
 ## Coba sendiri
 

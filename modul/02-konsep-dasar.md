@@ -84,17 +84,29 @@ Server juga mengirim **kode status**: `200` berhasil, `400` data salah, `401` be
 | **Prisma** | ORM database | Menulis query database dengan JavaScript; mengelola **migration** |
 | **PostgreSQL** | Database | Menyimpan tabel-tabel data |
 
-## Contoh prompt untuk Claude
+## Langkah dengan Claude
 
-Buka **folder proyek** yang tepat di VS Code dulu, lalu tanyakan ke Claude:
+Masih di folder `belajar`. Tujuannya memahami konsep sambil mencoba langsung.
+
+**Langkah 1** — ketik ke Claude:
 
 > Jelaskan perbedaan frontend, backend, dan database memakai contoh aplikasi surat-menyurat kantor, untuk orang yang belum pernah ngoding.
 
-> Apa bedanya JavaScript dan TypeScript? Tunjukkan satu contoh kesalahan yang ditangkap TypeScript tetapi lolos di JavaScript.
+✅ Cek: Anda bisa menjelaskan ulang ketiganya dengan kata-kata sendiri.
 
-> Buka file package.json di folder ini dan jelaskan setiap bagiannya.
+**Langkah 2** — ketik ke Claude:
 
-> Apa arti status HTTP 401 dan 403? Kapan server sebaiknya mengirim masing-masing?
+> Buat file konsep.ts berisi fungsi halo(nama: string) lalu panggil dengan angka, misalnya halo(123). Tunjukkan tanda merah yang muncul di VS Code dan jelaskan kenapa TypeScript menolaknya.
+
+✅ Cek: Anda melihat tanda merah di editor.
+
+**Langkah 3** — ketik ke Claude:
+
+> Jalankan npm init -y di folder ini, lalu jelaskan setiap bagian package.json yang terbentuk.
+
+✅ Cek: File package.json ada dan Anda paham isinya.
+
+Claude bisa keliru: baca perintah yang akan dijalankannya, jalankan aplikasinya, dan cek sendiri hasilnya.
 
 ## Coba sendiri
 

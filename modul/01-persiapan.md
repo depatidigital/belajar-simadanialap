@@ -126,13 +126,29 @@ pnpm -v
 
 Bila `corepack` ditolak (izin), jalankan: `npm install -g pnpm`.
 
-## Contoh prompt untuk Claude
+## Langkah dengan Claude
 
-> Saya pemula di Windows. Tolong cek apakah Node.js, npm, Git, dan pnpm sudah terpasang di laptop ini dengan menjalankan perintah versinya, lalu jelaskan hasilnya.
+Buka folder `belajar` di VS Code (File → Open Folder), buka panel Claude, lalu kerjakan langkah berikut berurutan.
 
-> Jelaskan apa itu terminal dan arti perintah `cd`, `ls`, `mkdir` dengan contoh di folder ini.
+**Langkah 1** — ketik ke Claude:
 
-> Git saya error "Please tell me who you are". Apa artinya dan bagaimana memperbaikinya?
+> Cek apakah Node.js, npm, Git, dan pnpm sudah terpasang di laptop ini dengan menjalankan perintah versinya. Jelaskan hasilnya untuk pemula. Bila ada yang belum terpasang, beri tahu langkah memasangnya di Windows.
+
+✅ Cek: Keempat perintah menampilkan nomor versi.
+
+**Langkah 2** — ketik ke Claude:
+
+> Atur nama dan email Git saya: nama "<Nama Anda>", email "<email Anda>". Tunjukkan perintahnya lalu jalankan.
+
+✅ Cek: `git config --global user.name` menampilkan nama Anda.
+
+**Langkah 3** — ketik ke Claude:
+
+> Buat file latihan.js di folder ini yang menampilkan "Halo, <nama saya>!" di terminal, lalu jalankan dengan node. Jelaskan setiap barisnya.
+
+✅ Cek: Terminal menampilkan sapaan Anda.
+
+Claude bisa keliru: baca perintah yang akan dijalankannya, jalankan aplikasinya, dan cek sendiri hasilnya.
 
 ## Coba sendiri
 

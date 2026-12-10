@@ -111,17 +111,29 @@ export async function GET(request: Request) {
 
 `apps/api/src/server.ts` membaca semua file itu saat start dan mendaftarkannya ke Fastify.
 
-## Contoh prompt untuk Claude
+## Langkah dengan Claude
 
-Buka **folder proyek** yang tepat di VS Code dulu, lalu tanyakan ke Claude:
+Buat folder `halo-api` di dalam `belajar`, lalu **buka folder `halo-api`** di VS Code (File → Open Folder) sebelum mulai.
 
-> Buat proyek Fastify sederhana di folder ini dengan route GET /api/halo yang mengembalikan JSON. Jelaskan setiap baris, lalu jalankan dan tunjukkan cara mengetesnya.
+**Langkah 1** — ketik ke Claude:
 
-> Tambahkan route POST /api/tambah yang menjumlahkan a dan b. Tolak dengan status 400 bila bukan angka. Jelaskan kenapa validasi perlu dilakukan di server.
+> Buatkan aplikasi API dengan Fastify di folder ini: package.json dengan "type": "module", script "dev" memakai node --watch, dan file server.js dengan route GET /api/halo yang mengembalikan JSON { pesan, waktu } di port 4001. Install dependensinya, jalankan, lalu jelaskan setiap baris server.js.
 
-> Server saya error "EADDRINUSE: address already in use :::4001". Apa artinya dan bagaimana mengatasinya di Windows?
+✅ Cek: Browser di http://localhost:4001/api/halo menampilkan JSON.
 
-> Di repo simadanialap, jelaskan bagaimana file apps/api/src/routes/login/route.ts menjadi alamat POST /api/login.
+**Langkah 2** — ketik ke Claude:
+
+> Tambahkan route POST /api/sapa yang menerima { "nama": "..." } dan mengembalikan { "pesan": "Halo, <nama>!" }. Tolak dengan status 400 bila nama kosong. Tunjukkan cara mengetesnya dengan curl.
+
+✅ Cek: curl dengan nama → 200; tanpa nama → 400.
+
+**Langkah 3** — ketik ke Claude:
+
+> Tambahkan route GET /api/jam yang mengembalikan jam sekarang. Jelaskan kenapa server otomatis restart setelah file disimpan.
+
+✅ Cek: http://localhost:4001/api/jam menampilkan jam.
+
+Claude bisa keliru: baca perintah yang akan dijalankannya, jalankan aplikasinya, dan cek sendiri hasilnya.
 
 ## Coba sendiri
 
