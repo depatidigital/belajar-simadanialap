@@ -72,8 +72,8 @@ Perintah dasar yang sering dipakai:
 ## 5. Buat akun GitHub (dan GitLab)
 
 - **GitHub**: <https://github.com/signup> — tempat repo materi ini berada.
-- **GitLab**: <https://gitlab.com/users/sign_up> — tempat kode Simadani Alap (repo privat; minta
-  admin tim untuk menambahkan akun Anda).
+- **GitLab**: <https://gitlab.com/users/sign_up> — tempat pengembangan tim Simadani Alap (repo privat; minta
+  admin tim menambahkan akun Anda). Versi publik untuk belajar ada di GitHub.
 - Aktifkan **verifikasi dua langkah (2FA)** di pengaturan akun. Kode pemerintah harus dijaga.
 
 ## 6. Proyek = satu folder (penting!)

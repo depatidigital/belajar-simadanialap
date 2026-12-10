@@ -416,7 +416,7 @@ section('Simadani Alap', 'Aplikasi sungguhan dengan pola yang sama', 6)
 }
 {
   const s = slide('Menjalankan Simadani di laptop')
-  code(s, 0.6, 1.5, 7.3, 4.6, 'git clone <alamat-repo>\ncd simadanialap\ncorepack enable\npnpm install\n\ncp apps/api/.env.example apps/api/.env\n#  isi DATABASE_URL & NEXTAUTH_SECRET\n\npnpm db:migrate     # buat semua tabel\npnpm db:seed        # data awal\n\npnpm dev:api        # terminal 1 → :4001\npnpm dev:web        # terminal 2 → :4000', 15)
+  code(s, 0.6, 1.5, 7.3, 4.6, 'git clone https://github.com/\n  depatidigital/simadanialap.git\ncd simadanialap\ncorepack enable\npnpm install\n\ncp apps/api/.env.example apps/api/.env\n#  isi DATABASE_URL & NEXTAUTH_SECRET\n\npnpm db:migrate     # buat semua tabel\npnpm db:seed        # data awal\n\npnpm dev:api        # terminal 1 → :4001\npnpm dev:web        # terminal 2 → :4000', 15)
   const probs = [['column does not exist', 'pnpm db:migrate'], ["Can't reach database", 'PostgreSQL mati / DATABASE_URL salah'], ['EADDRINUSE :4001', 'API lama masih jalan'], ['Halaman putih', 'F12 → Console & Network']]
   T(s, 'Masalah umum', { x: 8.2, y: 1.5, w: 4.5, h: 0.45, fontSize: 18, bold: true, color: C.text2, margin: 0 })
   probs.forEach(([p, f], i) => {

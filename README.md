@@ -19,7 +19,9 @@ Ikuti berurutan. Materi ini dikerjakan **bersama Claude** (ekstensi Claude Code 
 | 9 | [Latihan](modul/09-latihan.md) | Tugas bertahap dari mudah ke sulit | — |
 | — | [Glosarium](glosarium.md) | Arti istilah-istilah teknis | — |
 
-**Slide presentasi:** [`slides/materi-pemula-simadanialap.pptx`](slides/materi-pemula-simadanialap.pptx)
+**Kode Simadani Alap (publik):** <https://github.com/depatidigital/simadanialap>
+
+**Slide presentasi:** [PDF](slides/materi-pemula-simadanialap.pdf) · [`slides/materi-pemula-simadanialap.pptx`](slides/materi-pemula-simadanialap.pptx)
 
 **Contoh kode yang sudah jadi:** folder [`contoh/`](contoh/) — `halo-api` (Fastify + Prisma) dan
 `halo-web` (Vite + React). Bila langkah Anda macet, bandingkan dengan contoh ini.

@@ -1,7 +1,8 @@
 # Modul 8 — Menjalankan Simadani Alap di laptop
 
-Kode Simadani Alap ada di **repo privat GitLab**. Minta admin tim menambahkan akun GitLab Anda dan
-memberikan file `.env` untuk pengembangan (berisi alamat database dan kunci; **jangan dibagikan**).
+Kode Simadani Alap untuk belajar ada di repo publik **<https://github.com/depatidigital/simadanialap>**.
+Pengembangan tim berjalan di repo GitLab (privat); minta admin tim menambahkan akun Anda bila sudah
+ikut mengembangkan. File `.env` berisi rahasia dan **tidak pernah** ada di repo mana pun.
 
 ## 1. Pasang PostgreSQL
 
@@ -19,7 +20,7 @@ postgresql://postgres:PASSWORD@localhost:5432/simadani_dev
 ## 2. Ambil kode
 
 ```bash
-git clone <alamat-repo-simadanialap-dari-tim>
+git clone https://github.com/depatidigital/simadanialap.git
 cd simadanialap
 corepack enable          # mengaktifkan pnpm versi yang dipakai proyek
 pnpm install             # mengunduh semua paket (bisa beberapa menit)
@@ -62,7 +63,8 @@ pnpm dev:api     # API di http://localhost:4001
 pnpm dev:web     # Web di http://localhost:4000
 ```
 
-Buka <http://localhost:4000> dan login dengan akun dari seed (tanyakan ke tim).
+Buka <http://localhost:4000> dan login dengan `admin@empatlawangkab.go.id` dan password yang dicetak oleh
+`pnpm db:seed` (atau isi `SEED_ADMIN_PASSWORD` di `.env` sebelum seed).
 
 ## 6. Masalah yang sering terjadi
 
